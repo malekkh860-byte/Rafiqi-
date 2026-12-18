@@ -280,10 +280,26 @@ fun AuthScreen(
                             errorMessage = null
                             scope.launch {
                                 try {
+                                    val webClientIdRes = context.resources.getIdentifier(
+                                        "default_web_client_id",
+                                        "string",
+                                        context.packageName
+                                    )
+                                    val webClientId = if (webClientIdRes != 0) {
+                                        context.getString(webClientIdRes).trim()
+                                    } else {
+                                        ""
+                                    }
+                                    if (webClientId.isEmpty()) {
+                                        errorMessage = localize(
+                                            currentLanguage,
+                                            "إعدادات تسجيل الدخول عبر جوجل غير مكتملة (google-services.json مفقود أو لا يحتوي على Web Client ID).",
+                                            "Google Sign-In configuration is missing (google-services.json is absent or lacks a Web Client ID)."
+                                        )
+                                        return@launch
+                                    }
                                     val cm = CredentialManager.create(activity)
-                                    val googleOption = GetSignInWithGoogleOption.Builder(
-                                        context.getString(R.string.default_web_client_id)
-                                    ).build()
+                                    val googleOption = GetSignInWithGoogleOption.Builder(webClientId).build()
                                     val request = GetCredentialRequest.Builder()
                                         .addCredentialOption(googleOption)
                                         .build()

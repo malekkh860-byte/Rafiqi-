@@ -40,6 +40,25 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Prepare google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_SECRET: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON_SECRET" ]; then
+            if printf '%s' "$GOOGLE_SERVICES_JSON_SECRET" | grep -q '"project_info"'; then
+              printf '%s' "$GOOGLE_SERVICES_JSON_SECRET" > app/google-services.json
+            else
+              printf '%s' "$GOOGLE_SERVICES_JSON_SECRET" | base64 -d > app/google-services.json
+            fi
+          fi
+          if [ ! -f app/google-services.json ]; then
+            echo "::warning::app/google-services.json is missing. Add it to the repo or set the GOOGLE_SERVICES_JSON secret for Google Sign-In and Firestore."
+          elif ! grep -q '"client_type": *3' app/google-services.json; then
+            echo "::warning::app/google-services.json does not contain a Web OAuth client (client_type: 3), so default_web_client_id will not be generated."
+          else
+            echo "app/google-services.json verified (Web OAuth client present)."
+          fi
+
       - name: Prepare release keystore (if secrets configured)
         id: release_signing
         env:
