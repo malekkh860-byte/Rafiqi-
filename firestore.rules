@@ -1,0 +1,234 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function validPrayerStatus(s) {
+      return s in ['NONE', 'QADA', 'INDIVIDUAL', 'JAMAAT', 'MASJID'];
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'friendCode', 'totalTasbeeh', 'homeSaved', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'friendCode', 'totalTasbeeh', 'homeLat', 'homeLng', 'homeSaved', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == userId
+        && validString(request.resource.data.displayName, 1, 60)
+        && validString(request.resource.data.friendCode, 4, 16)
+        && request.resource.data.totalTasbeeh is int
+        && request.resource.data.totalTasbeeh >= 0
+        && request.resource.data.homeSaved is bool
+        && (!('homeLat' in request.resource.data) || (request.resource.data.homeLat is number && request.resource.data.homeLat >= -90 && request.resource.data.homeLat <= 90))
+        && (!('homeLng' in request.resource.data) || (request.resource.data.homeLng is number && request.resource.data.homeLng >= -180 && request.resource.data.homeLng <= 180))
+        && validTimestamp(request.resource.data.createdAt)
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'friendCode', 'totalTasbeeh', 'homeLat', 'homeLng', 'homeSaved', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validString(request.resource.data.displayName, 1, 60)
+        && validString(request.resource.data.friendCode, 4, 16)
+        && request.resource.data.totalTasbeeh is int
+        && request.resource.data.totalTasbeeh >= 0
+        && request.resource.data.homeSaved is bool
+        && (!('homeLat' in request.resource.data) || (request.resource.data.homeLat is number && request.resource.data.homeLat >= -90 && request.resource.data.homeLat <= 90))
+        && (!('homeLng' in request.resource.data) || (request.resource.data.homeLng is number && request.resource.data.homeLng >= -180 && request.resource.data.homeLng <= 180))
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow delete: if isOwner(userId);
+
+      match /prayerLogs/{dateKey} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId)
+          && request.query.limit != null
+          && request.query.limit <= 60;
+
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasAll([
+            'uid', 'dateKey', 'duha', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'updatedAt'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'uid', 'dateKey', 'duha', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'updatedAt'
+          ])
+          && request.resource.data.uid == userId
+          && request.resource.data.dateKey == dateKey
+          && validPrayerStatus(request.resource.data.duha)
+          && validPrayerStatus(request.resource.data.fajr)
+          && validPrayerStatus(request.resource.data.dhuhr)
+          && validPrayerStatus(request.resource.data.asr)
+          && validPrayerStatus(request.resource.data.maghrib)
+          && validPrayerStatus(request.resource.data.isha)
+          && validTimestamp(request.resource.data.updatedAt);
+
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /publicProfiles/{userId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn()
+        && request.query.limit != null
+        && request.query.limit <= 20;
+
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'friendCode', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'friendCode', 'photoUrl', 'updatedAt'
+        ])
+        && request.resource.data.uid == userId
+        && validString(request.resource.data.displayName, 1, 60)
+        && validString(request.resource.data.friendCode, 4, 16)
+        && (!('photoUrl' in request.resource.data) || validString(request.resource.data.photoUrl, 0, 512))
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow delete: if isOwner(userId);
+    }
+
+    match /friendRequests/{requestId} {
+      allow get: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+      allow list: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids
+        && request.query.limit != null
+        && request.query.limit <= 50;
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll([
+          'fromUid', 'fromName', 'toUid', 'toName', 'memberUids', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'fromUid', 'fromName', 'toUid', 'toName', 'memberUids', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 2
+        && request.resource.data.fromUid in request.resource.data.memberUids
+        && request.resource.data.toUid in request.resource.data.memberUids
+        && validString(request.resource.data.fromName, 1, 60)
+        && validString(request.resource.data.toName, 1, 60)
+        && request.resource.data.status == 'pending'
+        && validTimestamp(request.resource.data.createdAt)
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow update: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids
+        && request.resource.data.keys().hasOnly([
+          'fromUid', 'fromName', 'toUid', 'toName', 'memberUids', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && resource.data.status == 'pending'
+        && (
+          (request.auth.uid == resource.data.toUid && request.resource.data.status in ['accepted', 'declined'])
+          || (request.auth.uid == resource.data.fromUid && request.resource.data.status == 'declined')
+        )
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow delete: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+    }
+
+    match /gameMatches/{matchId} {
+      allow get: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+      allow list: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids
+        && request.query.limit != null
+        && request.query.limit <= 30;
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll([
+          'gameType', 'hostUid', 'hostName', 'guestUid', 'guestName', 'memberUids',
+          'boardState', 'turnUid', 'moveCount', 'status', 'winnerUid', 'lastMoveNote',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'gameType', 'hostUid', 'hostName', 'guestUid', 'guestName', 'memberUids',
+          'boardState', 'turnUid', 'moveCount', 'status', 'winnerUid', 'lastMoveNote',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.guestUid is string
+        && request.resource.data.guestUid != request.auth.uid
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 2
+        && request.resource.data.hostUid in request.resource.data.memberUids
+        && request.resource.data.guestUid in request.resource.data.memberUids
+        && request.resource.data.gameType in ['chess', 'dama', 'mancala', 'connect4']
+        && validString(request.resource.data.hostName, 1, 60)
+        && validString(request.resource.data.guestName, 1, 60)
+        && validString(request.resource.data.boardState, 1, 500)
+        && request.resource.data.turnUid == request.auth.uid
+        && request.resource.data.moveCount == 0
+        && request.resource.data.status == 'active'
+        && request.resource.data.winnerUid == ''
+        && validString(request.resource.data.lastMoveNote, 0, 120)
+        && validTimestamp(request.resource.data.createdAt)
+        && validTimestamp(request.resource.data.updatedAt);
+
+      allow update: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids
+        && resource.data.status == 'active'
+        && request.resource.data.keys().hasOnly([
+          'gameType', 'hostUid', 'hostName', 'guestUid', 'guestName', 'memberUids',
+          'boardState', 'turnUid', 'moveCount', 'status', 'winnerUid', 'lastMoveNote',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'boardState', 'turnUid', 'moveCount', 'status', 'winnerUid', 'lastMoveNote', 'updatedAt'
+        ])
+        && validString(request.resource.data.boardState, 1, 500)
+        && validString(request.resource.data.lastMoveNote, 0, 120)
+        && validTimestamp(request.resource.data.updatedAt)
+        && (
+          (
+            request.auth.uid == resource.data.turnUid
+            && request.resource.data.moveCount == resource.data.moveCount + 1
+            && request.resource.data.turnUid in resource.data.memberUids
+            && (
+              (request.resource.data.status == 'active' && request.resource.data.winnerUid == '')
+              || (
+                request.resource.data.status == 'finished'
+                && (request.resource.data.winnerUid in resource.data.memberUids || request.resource.data.winnerUid == 'draw')
+              )
+            )
+          )
+          || (
+            request.resource.data.status == 'finished'
+            && request.resource.data.moveCount == resource.data.moveCount
+            && request.resource.data.boardState == resource.data.boardState
+            && request.resource.data.winnerUid in resource.data.memberUids
+            && request.resource.data.winnerUid != request.auth.uid
+          )
+        );
+
+      allow delete: if isSignedIn()
+        && request.auth.uid in resource.data.memberUids
+        && resource.data.status == 'finished';
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">Rafeeqi</string>
+    <string name="app_subtitle">Your Syrian Companion for Calendar, Quran &amp; Tools</string>
+
+    <!-- Navigation -->
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_tajweed">Tajweed</string>
+    <string name="nav_tools">Tools</string>
+
+    <!-- Calendar Sub-tabs -->
+    <string name="tab_today_sheet">Today</string>
+    <string name="tab_month_grid">Month</string>
+    <string name="tab_crescent">Crescent</string>
+
+    <!-- Today Sheet -->
+    <string name="back_to_today">Back to Today</string>
+    <string name="prev_day">Previous Day</string>
+    <string name="next_day">Next Day</string>
+    <string name="share_day">Share Today Sheet</string>
+    <string name="select_governorate">Select Governorate</string>
+    <string name="syriac_season_label">Syriac Season</string>
+    <string name="moon_phase_label">Moon Phase</string>
+    <string name="hijri_label">Hijri Date</string>
+    <string name="gregorian_label">Gregorian Date</string>
+    <string name="prayer_times_title">Prayer Times &amp; Sunrise</string>
+    <string name="next_prayer_prefix">Next Prayer</string>
+    <string name="wisdom_title">Syrian Proverb</string>
+    <string name="occasion_title">Today Occasions</string>
+    <string name="damascus_banner_desc">Traditional artwork of Old Damascus, Mount Qasioun, and jasmine</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+
+    <!-- Monthly Calendar -->
+    <string name="prev_month">Previous Month</string>
+    <string name="next_month">Next Month</string>
+    <string name="open_in_almanac">Open Today Sheet</string>
+    <string name="month_occasions_title">Occasions This Month</string>
+    <string name="no_occasions_month">No recorded holidays or occasions this month</string>
+    <string name="selected_day_details">Selected Day Details</string>
+
+    <!-- Crescent Observatory -->
+    <string name="crescent_title">Lunar Crescent Observatory</string>
+    <string name="crescent_visibility_label">Astronomical Visibility</string>
+    <string name="crescent_age_label">Lunar Age</string>
+    <string name="crescent_illumination_label">Illumination</string>
+    <string name="crescent_upcoming_title">Upcoming Lunar Phases</string>
+    <string name="crescent_new_moon">New Moon</string>
+    <string name="crescent_first_quarter">First Quarter</string>
+    <string name="crescent_full_moon">Full Moon</string>
+    <string name="crescent_last_quarter">Last Quarter</string>
+
+    <!-- Quran, Tafsir & Recitation -->
+    <string name="quran_title">Holy Quran &amp; Tafsir</string>
+    <string name="quran_header_desc">Illuminated Damascene Quran manuscript decoration</string>
+    <string name="quran_search_hint">Search Surah name or number...</string>
+    <string name="quran_resume_reading">Resume Reading</string>
+    <string name="quran_show_tafsir_inline">Show Tafsir</string>
+    <string name="quran_tafsir_title">Translation &amp; Tafsir</string>
+    <string name="quran_reciter_label">Reciter</string>
+    <string name="quran_play_surah">Play Recitation</string>
+    <string name="quran_pause_surah">Pause</string>
+    <string name="quran_loading">Loading Surah &amp; Tafsir...</string>
+    <string name="quran_retry">Retry</string>
+
+    <!-- Tajweed -->
+    <string name="tajweed_title">Learn Tajweed Rules</string>
+    <string name="tajweed_quiz_title">Test Your Tajweed</string>
+    <string name="tajweed_next_question">Next Question</string>
+
+    <!-- Tools Hub & Sensors -->
+    <string name="tools_header_desc">Damascene brass astrolabe and compass on ablaq stone</string>
+    <string name="tool_compass_title">Compass &amp; Qibla</string>
+    <string name="tool_compass_desc">North &amp; Qibla direction via sensors or solar math</string>
+    <string name="tool_morse_title">Morse Flashlight</string>
+    <string name="tool_morse_desc">Transmit light signals via LED torch &amp; screen</string>
+    <string name="tool_metal_title">Metal Detector</string>
+    <string name="tool_metal_desc">Measure magnetic field in microtesla</string>
+    <string name="tool_light_title">Light Meter</string>
+    <string name="tool_light_desc">Measure light intensity in Lux</string>
+    <string name="tool_converter_title">Date Converter</string>
+    <string name="tool_settings_title">Calendar Settings</string>
+
+    <!-- Converter & Settings -->
+    <string name="converter_title">Date Converter</string>
+    <string name="gregorian_to_hijri">Gregorian to Hijri</string>
+    <string name="hijri_to_gregorian">Hijri to Gregorian</string>
+    <string name="day_label">Day</string>
+    <string name="month_label">Month</string>
+    <string name="year_label">Year</string>
+    <string name="conversion_result">Converted Result</string>
+    <string name="open_converted_day">Open in Today Sheet</string>
+    <string name="settings_title">Customize Almanac</string>
+    <string name="governorate_setting">Syrian Governorate</string>
+    <string name="hijri_offset_setting">Hijri Crescent Offset</string>
+    <string name="week_start_setting">Week Start Day</string>
+    <string name="numeral_style_setting">Numeral Style</string>
+    <string name="numeral_eastern">Eastern Arabic Numerals (١٢٣)</string>
+    <string name="numeral_western">Standard Numerals (123)</string>
+    <string name="theme_setting">Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Damascene Day (Light)</string>
+    <string name="theme_dark">Umayyad Night (Dark)</string>
+    <string name="about_almanac_note">Astronomical, Hijri, and prayer calculations run locally; opened Surahs are cached for offline reading.</string>
+
+    <!-- Worship, Tasbeeh, Adhkar & Prayer Tracker -->
+    <string name="nav_worship">Worship</string>
+    <string name="nav_games">Games</string>
+    <string name="worship_tab_prayers">Prayer Tracker</string>
+    <string name="worship_tab_tasbeeh">Tasbeeh</string>
+    <string name="worship_tab_adhkar">Adhkar</string>
+    <string name="on_this_day_title">On This Day</string>
+    <string name="home_guard_title">Home Adhkar Guard</string>
+    <string name="app_lock_title">Rafeeqi Lock</string>
+    <string name="games_tab_matches">Matches</string>
+    <string name="games_tab_friends">Friends</string>
+    <string name="sign_in_google">Sign in with Google</string>
+</resources>

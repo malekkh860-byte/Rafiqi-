@@ -1,0 +1,6 @@
+{
+  "name": "رفيقي",
+  "description": "رزنامة سورية تراثية شاملة للتقويم الميلادي والهجري والسرياني وأوقات الصلاة في المحافظات السورية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

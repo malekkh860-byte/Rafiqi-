@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserAccount": {
+      "description": "Private user account stats, home coordinates, and Tasbeeh counter",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "totalTasbeeh": { "type": "integer" },
+        "homeLat": { "type": "number" },
+        "homeLng": { "type": "number" },
+        "homeSaved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "friendCode", "totalTasbeeh", "homeSaved", "createdAt", "updatedAt"]
+    },
+    "PrayerLog": {
+      "description": "Daily prayer attendance tracker from Duha to Isha",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "duha": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "fajr": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "dhuhr": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "asr": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "maghrib": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "isha": { "type": "string", "enum": ["NONE", "QADA", "INDIVIDUAL", "JAMAAT", "MASJID"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "duha", "fajr", "dhuhr", "asr", "maghrib", "isha", "updatedAt"]
+    },
+    "PublicProfile": {
+      "description": "Non-PII public profile discoverable via unique friend code",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "friendCode", "updatedAt"]
+    },
+    "FriendRequest": {
+      "description": "In-app friend invitation and accepted friendship link",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toName": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "toUid", "toName", "memberUids", "status", "createdAt", "updatedAt"]
+    },
+    "GameMatch": {
+      "description": "Real-time multiplayer Chess or Dama match between two friends",
+      "type": "object",
+      "properties": {
+        "gameType": { "type": "string", "enum": ["chess", "dama"] },
+        "hostUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "guestUid": { "type": "string" },
+        "guestName": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "boardState": { "type": "string" },
+        "turnUid": { "type": "string" },
+        "moveCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "finished"] },
+        "winnerUid": { "type": "string" },
+        "lastMoveNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameType", "hostUid", "hostName", "guestUid", "guestName", "memberUids", "boardState", "turnUid", "moveCount", "status", "winnerUid", "lastMoveNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only user settings, home saved status, and Tasbeeh count"
+    },
+    "/users/{userId}/prayerLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/PrayerLog" },
+      "description": "Daily prayer completion records per user"
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Friend discovery directory without PII"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests and confirmed friendships"
+    },
+    "/gameMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/GameMatch" },
+      "description": "Turn-based real-time Chess and Dama games"
+    }
+  }
+}

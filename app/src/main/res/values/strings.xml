@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">رفيقي</string>
+    <string name="app_subtitle">الرفيق الشامي للتقويم والقرآن والأدوات</string>
+
+    <!-- Navigation -->
+    <string name="nav_calendar">الرزنامة</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_tajweed">التجويد</string>
+    <string name="nav_tools">الأدوات</string>
+
+    <!-- Calendar Sub-tabs -->
+    <string name="tab_today_sheet">ورقة اليوم</string>
+    <string name="tab_month_grid">الشهر</string>
+    <string name="tab_crescent">الهلال</string>
+
+    <!-- Today Sheet -->
+    <string name="back_to_today">العودة لليوم</string>
+    <string name="prev_day">اليوم السابق</string>
+    <string name="next_day">اليوم التالي</string>
+    <string name="share_day">مشاركة ورقة اليوم</string>
+    <string name="select_governorate">اختيار المحافظة</string>
+    <string name="syriac_season_label">الموسم الشعبي</string>
+    <string name="moon_phase_label">طور القمر</string>
+    <string name="hijri_label">التاريخ الهجري</string>
+    <string name="gregorian_label">التاريخ الميلادي</string>
+    <string name="prayer_times_title">مواقيت الصلاة والشروق</string>
+    <string name="next_prayer_prefix">الصلاة القادمة</string>
+    <string name="wisdom_title">حكمة ومثل شامي</string>
+    <string name="occasion_title">مناسبة اليوم</string>
+    <string name="damascus_banner_desc">لوحة تراثية لمدينة دمشق القديمة وقاسيون والياسمين الشامي</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <!-- Monthly Calendar -->
+    <string name="prev_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="open_in_almanac">عرض ورقة اليوم</string>
+    <string name="month_occasions_title">مناسبات هذا الشهر</string>
+    <string name="no_occasions_month">لا توجد عطلات أو مناسبات مسجلة في هذا الشهر</string>
+    <string name="selected_day_details">تفاصيل اليوم المحدد</string>
+
+    <!-- Crescent Observatory -->
+    <string name="crescent_title">مرصد الهلال والمنازل القمرية</string>
+    <string name="crescent_visibility_label">حالة الرؤية الفلكية</string>
+    <string name="crescent_age_label">عمر القمر</string>
+    <string name="crescent_illumination_label">نسبة الإضاءة</string>
+    <string name="crescent_upcoming_title">أطوار القمر القادمة</string>
+    <string name="crescent_new_moon">المحاق (ولادة الهلال)</string>
+    <string name="crescent_first_quarter">التربيع الأول</string>
+    <string name="crescent_full_moon">البدر المكتمل</string>
+    <string name="crescent_last_quarter">التربيع الثاني</string>
+
+    <!-- Quran, Tafsir & Recitation -->
+    <string name="quran_title">القرآن الكريم والتفسير</string>
+    <string name="quran_header_desc">زخرفة دمشقية مذهبة للقرآن الكريم</string>
+    <string name="quran_search_hint">ابحث عن اسم السورة أو رقمها...</string>
+    <string name="quran_resume_reading">متابعة القراءة</string>
+    <string name="quran_show_tafsir_inline">إظهار التفسير</string>
+    <string name="quran_tafsir_title">التفسير الميسر</string>
+    <string name="quran_reciter_label">القارئ</string>
+    <string name="quran_play_surah">تشغيل التلاوة</string>
+    <string name="quran_pause_surah">إيقاف مؤقت</string>
+    <string name="quran_loading">جاري تحميل السورة والتفسير...</string>
+    <string name="quran_retry">إعادة المحاولة</string>
+
+    <!-- Tajweed -->
+    <string name="tajweed_title">تعلم أحكام التجويد</string>
+    <string name="tajweed_quiz_title">اختبر فهمك للتجويد</string>
+    <string name="tajweed_next_question">السؤال التالي</string>
+
+    <!-- Tools Hub & Sensors -->
+    <string name="tools_header_desc">إسطرلاب وبوصلة نحاسية دمشقية على الحجر الأبلق</string>
+    <string name="tool_compass_title">البوصلة والقبلة</string>
+    <string name="tool_compass_desc">تحديد الشمال واتجاه القبلة بالحساسات أو الشمس</string>
+    <string name="tool_morse_title">شفرة مورس بالمصباح</string>
+    <string name="tool_morse_desc">إرسال الرسائل الضوئية بالـ LED والشاشة</string>
+    <string name="tool_metal_title">حساس المعادن</string>
+    <string name="tool_metal_desc">قياس المجال المغناطيسي بالميكروتسلا</string>
+    <string name="tool_light_title">حساس الإضاءة</string>
+    <string name="tool_light_desc">قياس شدة الضوء بوحدة اللوكس (Lux)</string>
+    <string name="tool_converter_title">محول التاريخ</string>
+    <string name="tool_settings_title">إعدادات الرزنامة</string>
+
+    <!-- Converter & Settings -->
+    <string name="converter_title">محول التاريخ</string>
+    <string name="gregorian_to_hijri">ميلادي إلى هجري</string>
+    <string name="hijri_to_gregorian">هجري إلى ميلادي</string>
+    <string name="day_label">اليوم</string>
+    <string name="month_label">الشهر</string>
+    <string name="year_label">السنة</string>
+    <string name="conversion_result">النتيجة الموافقة</string>
+    <string name="open_converted_day">فتح في ورقة اليوم</string>
+    <string name="settings_title">تخصيص الرزنامة</string>
+    <string name="governorate_setting">المحافظة السورية</string>
+    <string name="hijri_offset_setting">تعديل الهلال الهجري</string>
+    <string name="week_start_setting">بداية الأسبوع</string>
+    <string name="numeral_style_setting">شكل الأرقام</string>
+    <string name="numeral_eastern">أرقام عربية مشرقية (١٢٣)</string>
+    <string name="numeral_western">أرقام قياسية (123)</string>
+    <string name="theme_setting">المظهر</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">نهار دمشقي (فاتح)</string>
+    <string name="theme_dark">سهرة أموية (داكن)</string>
+    <string name="about_almanac_note">الحسابات الفلكية والهجرية ومواقيت الصلاة تعمل محلياً، كما تُحفظ السور المفتوحة للعمل دون إنترنت.</string>
+
+    <!-- Worship, Tasbeeh, Adhkar & Prayer Tracker -->
+    <string name="nav_worship">العبادات</string>
+    <string name="nav_games">الألعاب</string>
+    <string name="worship_tab_prayers">عداد الصلوات</string>
+    <string name="worship_tab_tasbeeh">المسبحة</string>
+    <string name="worship_tab_adhkar">الأذكار</string>
+    <string name="on_this_day_title">أحدث حدث في مثل هذا اليوم</string>
+    <string name="home_guard_title">حارس أذكار المنزل</string>
+    <string name="app_lock_title">قفل رفيقي</string>
+    <string name="games_tab_matches">المباريات</string>
+    <string name="games_tab_friends">الأصدقاء</string>
+    <string name="sign_in_google">تسجيل الدخول بحساب جوجل</string>
+</resources>
